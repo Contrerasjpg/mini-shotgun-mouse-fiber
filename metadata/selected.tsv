@@ -1,0 +1,7 @@
+sample_alias	group	run_accession	r1	r2
+A1HF	high_fiber	ERR4132516	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132516/ERR4132516_1.fastq.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132516/ERR4132516_2.fastq.gz
+B1HF	high_fiber	ERR4132518	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/008/ERR4132518/ERR4132518_1.fastq.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/008/ERR4132518/ERR4132518_2.fastq.gz
+A1LF	low_fiber	ERR4132522	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/002/ERR4132522/ERR4132522_1.fastq.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/002/ERR4132522/ERR4132522_2.fastq.gz
+C1HF	high_fiber	ERR4132520	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/000/ERR4132520/ERR4132520_1.fastq.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/000/ERR4132520/ERR4132520_2.fastq.gz
+B1LF	low_fiber	ERR4132524	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/004/ERR4132524/ERR4132524_1.fastq.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/004/ERR4132524/ERR4132524_2.fastq.gz
+C1LF	low_fiber	ERR4132526	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132526/ERR4132526_1.fastq.gz	ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132526/ERR4132526_2.fastq.gz

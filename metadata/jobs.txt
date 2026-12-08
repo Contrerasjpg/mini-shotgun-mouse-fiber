@@ -1,0 +1,12 @@
+A1HF_high_fiber_R1 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132516/ERR4132516_1.fastq.gz
+A1HF_high_fiber_R2 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132516/ERR4132516_2.fastq.gz
+B1HF_high_fiber_R1 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/008/ERR4132518/ERR4132518_1.fastq.gz
+B1HF_high_fiber_R2 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/008/ERR4132518/ERR4132518_2.fastq.gz
+A1LF_low_fiber_R1 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/002/ERR4132522/ERR4132522_1.fastq.gz
+A1LF_low_fiber_R2 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/002/ERR4132522/ERR4132522_2.fastq.gz
+C1HF_high_fiber_R1 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/000/ERR4132520/ERR4132520_1.fastq.gz
+C1HF_high_fiber_R2 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/000/ERR4132520/ERR4132520_2.fastq.gz
+B1LF_low_fiber_R1 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/004/ERR4132524/ERR4132524_1.fastq.gz
+B1LF_low_fiber_R2 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/004/ERR4132524/ERR4132524_2.fastq.gz
+C1LF_low_fiber_R1 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132526/ERR4132526_1.fastq.gz
+C1LF_low_fiber_R2 ftp.sra.ebi.ac.uk/vol1/fastq/ERR413/006/ERR4132526/ERR4132526_2.fastq.gz
