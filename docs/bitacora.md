@@ -15,5 +15,5 @@
 ## 3. QC (FastQC + MultiQC)
 - Script: scripts/01_qc.sh
 - Por qué: revisar calidad y adaptadores antes de limpiar.
-- Qué vi: (pendiente)
-- Lección: (pendiente) 
+- Qué vi: calidad alta (Phred >28 casi todo el largo), adaptadores <1 %, duplicación baja. R1 en rojo en contenido por base (sesgo típico de los primeros pb). GC distinto en A1LF y C1LF (pico ~36–37 %).
+- Lección: las alertas de FastQC se interpretan según el tipo de dato; en metagenomas el GC siempre sale raro. Pregunta abierta: ¿el GC de A1LF y C1LF es composición real? Se revisa con Kraken2.
