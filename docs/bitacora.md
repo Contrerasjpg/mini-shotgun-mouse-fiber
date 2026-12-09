@@ -6,14 +6,109 @@
 
 ## 1. Elegir dataset
 - Por qué: necesitaba un estudio con grupos explícitos en los metadatos de ENA.
-- Lección: descartados Crohn, gato y prematuros por no tener etiquetas claras.
+- Lección: descartados Crohn, gato y prematuros por no tener etiquetas claras. 
+
+## 1b) Errores al elegir el dataset
+- Crohn vs controles (ERP017091 / PRJEB15371): descartado. ENA solo decía "Stool sample from China" en todas las muestras, sin grupo. Además el mismo estudio devolvió 122 runs con un acceso y 87 con otro, y el paper habla de 117 muestras. No pude explicar la diferencia.
+- Gato (PRJNA758898): sin etiquetas en los nombres y muestras de 90 a 126 M de reads, demasiado pesadas.
+- Prematuros (PRJNA630999): 293 runs con códigos aleatorios y sin etiquetas.
+- Elegido: PRJEB37383, ratón con dieta alta (HF) o baja (LF) en fibra soluble, con sufijos HF/LF en el nombre. Paper: doi 10.1038/s41522-022-00313-z.
+- Diseño: 3 camadas (A, B, C), 2 ratones por dieta y camada. Tomé una muestra por camada y dieta (A1, B1, C1). El "1" probablemente es el ratón dentro de la camada, pero el paper no lo dice.
+- Lección: mirar los metadatos de ENA (con `fields=all`) antes de descargar. Sin etiquetas explícitas no hay comparación válida.
+
 
 ## 2. Descarga y verificación
 - Por qué: solo 2 M de pares por muestra para que corra en la Mac.
-- Lección: "terminado" en el log no prueba nada; el chequeo real es `seqkit stats`.
+- Lección: "terminado" en el log no prueba nada; el chequeo real es `seqkit stats`. 
+
+## 2b) Errores en la descarga
+- Primer intento: el comando tenía un comentario con `#` y zsh, en modo interactivo, no lo trata como comentario. La variable N quedó vacía, `head -n 0` no copió nada y salieron archivos vacíos, sin ningún error visible.
+- Después, varios archivos quedaron en 20 bytes (un gzip vacío) aunque el log decía "terminado": usaba `curl -s`, que oculta errores. Solución: `curl -sS` con log de errores por archivo.
+- El aviso `curl: (23) Failure writing output` al final es normal: `head` corta la descarga a propósito.
+- Una descarga cortada no se puede reanudar si pasa por una tubería (`curl | gunzip | head | gzip`); hay que repetirla.
+- Lección: "terminado" no prueba nada. La verificación real es `seqkit stats`: 2,000,000 reads exactos en cada archivo.
+
 
 ## 3. QC (FastQC + MultiQC)
-- Script: scripts/01_qc.sh
-- Por qué: revisar calidad y adaptadores antes de limpiar.
-- Qué vi: calidad alta (Phred >28 casi todo el largo), adaptadores <1 %, duplicación baja. R1 en rojo en contenido por base (sesgo típico de los primeros pb). GC distinto en A1LF y C1LF (pico ~36–37 %).
+- - Script: `scripts/01_qc.sh`
+- Por qué: ver calidad, adaptadores y GC antes de limpiar.
+- Parámetros: `-t 4` (hilos), `--outdir` (carpeta de salida).
+- Error: mi versión de FastQC no aceptaba `-o`, solo `--outdir`. Ante un error de argumentos conviene revisar `fastqc -h`.
+- Qué vi: calidad alta casi todo el largo, adaptadores <1 %, duplicación baja. Contenido por base en rojo en los R1 (sesgo típico de los primeros pb en shotgun). GC distinto en A1LF y C1LF (pico ~36 a 37 %). (Contrastar con el HTML.)
 - Lección: las alertas de FastQC se interpretan según el tipo de dato; en metagenomas el GC siempre sale raro. Pregunta abierta: ¿el GC de A1LF y C1LF es composición real? Se revisa con Kraken2.
+
+## 4. Limpieza con fastp
+- Script: `scripts/02_fastp.sh`
+- Por qué estos parámetros: `--detect_adapter_for_pe` (detecta adaptadores en paired-end), `--cut_tail --cut_mean_quality 20` (recorta colas de baja calidad), `-q 20` (base buena = Q20 o más), `-l 50` (descarta lecturas cortas ambiguas), `-w 4` (hilos).
+- Error: con `--cut_right` solo pasó el 64 % de los reads (35 % "too short"). `--cut_right` corta todo lo que queda a la derecha de la primera ventana mala. Lo probé en A1HF con tres variantes: sin recorte 88 %, `--cut_tail` 90 %, `--cut_right` 64 %.
+- Segundo susto: tras corregir el script, la gráfica de MultiQC seguía mostrando 64 %. El JSON de fastp confirmó que sí se usó `--cut_tail`; el reporte mostrado era el viejo. Se regenera con `multiqc ... --force`.
+- Resultado: ~90 % de los reads pasa en las 6 muestras. Del resto, ~10 % cae por `-q 20`; casi nada por longitud.
+- Lección: probar los parámetros con una muestra antes de correr todas, y si un resultado no cambia, revisar el comando guardado en el JSON y la fecha de los archivos antes de culpar a la herramienta.
+
+ # Con este comando verifique el culpable de las lecturas:
+mini-shotgun on  main [!+?] via 🅒 mini-shotgun
+❯ cd ~/mini-shotgun
+R1=data/subsampled/A1HF_high_fiber_R1.fastq.gz
+R2=data/subsampled/A1HF_high_fiber_R2.fastq.gz
+
+echo "A) sin recorte por ventana"
+fastp -i $R1 -I $R2 --detect_adapter_for_pe -q 20 -l 50 -w 4 -j /tmp/a.json -h /tmp/a.html 2>&1 | grep -E "passed filter|too short"
+
+echo "B) --cut_tail"
+fastp -i $R1 -I $R2 --detect_adapter_for_pe --cut_tail --cut_mean_quality 20 -q 20 -l 50 -w 4 -j /tmp/b.json -h /tmp/b.html 2>&1 | grep -E "passed filter|too short"
+
+echo "C) --cut_right (el que corriste)"
+fastp -i $R1 -I $R2 --detect_adapter_for_pe --cut_right --cut_mean_quality 20 -q 20 -l 50 -w 4 -j /tmp/c.json -h /tmp/c.html 2>&1 | grep -E "passed filter|too short"
+
+
+Output:
+A) sin recorte por ventana
+reads passed filter: 3536754
+reads failed due to too short: 3646
+B) --cut_tail
+reads passed filter: 3601324
+reads failed due to too short: 5560
+C) --cut_right (el que corriste)
+reads passed filter: 2559316
+reads failed due to too short: 1418462
+(mini-shotgun)
+mini-shotgun on  main [!+?] via 🅒 mini-shotgun took 1m45s
+
+## 5. Base de datos de Kraken2
+- Por qué: Kraken2 asigna taxones comparando k-mers contra una referencia; el tamaño de la base limita la RAM necesaria.
+- Elegida: Standard-8 (k2_standard_08_GB_20261022): archaea, bacteria, virus, plásmidos y humano, con tope de 8 GB. Menos sensible que Standard completa, pero cabe en 18 GB.
+- Verificado: hash.k2d, opts.k2d, taxo.k2d y database150mers.kmer_distrib (Bracken lo necesita para lecturas de 150 pb).
+- Descarga con `curl -C -` para poder reanudar. Borré el .tar.gz tras extraer.
+- Limitación: no incluye genoma de ratón.
+# Con este comando descargué el clasificador taxonomico:
+cd ~/mini-shotgun
+mkdir -p db/kraken2
+curl -L -C - -o db/k2_standard_08.tar.gz "https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08_GB_20261022.tar.gz" 
+
+# Ya vimos con fastp que conviene probar una muestra antes de correr todas. Con Kraken2, además, nos dirá qué fracción se clasifica:
+
+bash
+cd ~/mini-shotgun
+kraken2 --db db/kraken2 --paired \
+  data/trimmed/A1HF_high_fiber_R1.fastq.gz data/trimmed/A1HF_high_fiber_R2.fastq.gz \
+  --threads 4 --memory-mapping \
+  --report /tmp/test.report --output /dev/null
+
+# Qué hace cada parte:
+
+# --db db/kraken2: la base que descargaste.
+# --paired con R1 y R2: Kraken2 usa la información de ambos extremos del fragmento y los cuenta como un solo par.
+# --threads 4: hilos de CPU.
+# --memory-mapping: mapea la base en memoria en lugar de cargarla entera cada vez. Los 7.5 GB quedan en la caché del sistema y las siguientes corridas arrancan más rápido.
+# --report: la tabla por taxón, que es lo que usaremos después. La dejo en /tmp porque es una prueba.
+# --output /dev/null: descarta la clasificación read por read (cientos de MB por muestra). Nosotros solo necesitamos el reporte. 
+
+## 6. Clasificación con Kraken2
+- Script: `scripts/03_kraken.sh`
+- Parámetros: `--paired` (cuenta R1 y R2 como un solo par), `--memory-mapping` (no carga toda la base en RAM), `--report` (tabla por taxón), `--output /dev/null` (descarta la clasificación read por read).
+- Prueba con A1HF: 61.2 % clasificado. *B. thetaiotaomicron* concentraba 44.6 % de los reads.
+- Hipótesis equivocada: pensé que serían ratones con microbiota definida. El paper dice que son convencionales; el enriquecimiento de *Bacteroides* en HF concuerda con él.
+- Resultado en las 6 muestras (% clasificado): A1HF 61.2, B1HF 28.7, C1HF 50.8, A1LF 8.6, B1LF 41.5, C1LF 7.7.
+- Problema: A1LF y C1LF dejan ~92 % sin clasificar, y son las que fallaron el GC en FastQC. No se separa limpio por dieta (B1LF clasifica más que B1HF).
+- Hipótesis (sin comprobar): gran parte es ADN del ratón. Se prueba mapeando contra GRCm39.
+- Lección: el porcentaje clasificado es un control de calidad en sí mismo; si varía mucho entre muestras, hay que explicarlo antes de comparar abundancias.
