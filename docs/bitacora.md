@@ -46,6 +46,7 @@
 - Lección: probar los parámetros con una muestra antes de correr todas, y si un resultado no cambia, revisar el comando guardado en el JSON y la fecha de los archivos antes de culpar a la herramienta.
 
  # Con este comando verifique el culpable de las lecturas:
+ ```bash
 mini-shotgun on  main [!+?] via 🅒 mini-shotgun
 ❯ cd ~/mini-shotgun
 R1=data/subsampled/A1HF_high_fiber_R1.fastq.gz
@@ -59,7 +60,7 @@ fastp -i $R1 -I $R2 --detect_adapter_for_pe --cut_tail --cut_mean_quality 20 -q 
 
 echo "C) --cut_right (el que corriste)"
 fastp -i $R1 -I $R2 --detect_adapter_for_pe --cut_right --cut_mean_quality 20 -q 20 -l 50 -w 4 -j /tmp/c.json -h /tmp/c.html 2>&1 | grep -E "passed filter|too short"
-
+```
 
 Output:
 A) sin recorte por ventana
@@ -81,19 +82,19 @@ mini-shotgun on  main [!+?] via 🅒 mini-shotgun took 1m45s
 - Descarga con `curl -C -` para poder reanudar. Borré el .tar.gz tras extraer.
 - Limitación: no incluye genoma de ratón.
 # Con este comando descargué el clasificador taxonomico:
+```bash
 cd ~/mini-shotgun
 mkdir -p db/kraken2
 curl -L -C - -o db/k2_standard_08.tar.gz "https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08_GB_20261022.tar.gz" 
-
+```
 # Ya vimos con fastp que conviene probar una muestra antes de correr todas. Con Kraken2, además, nos dirá qué fracción se clasifica:
-
-bash
+```bash
 cd ~/mini-shotgun
 kraken2 --db db/kraken2 --paired \
   data/trimmed/A1HF_high_fiber_R1.fastq.gz data/trimmed/A1HF_high_fiber_R2.fastq.gz \
   --threads 4 --memory-mapping \
   --report /tmp/test.report --output /dev/null
-
+```
 # Qué hace cada parte:
 
 # --db db/kraken2: la base que descargaste.
@@ -112,3 +113,38 @@ kraken2 --db db/kraken2 --paired \
 - Problema: A1LF y C1LF dejan ~92 % sin clasificar, y son las que fallaron el GC en FastQC. No se separa limpio por dieta (B1LF clasifica más que B1HF).
 - Hipótesis (sin comprobar): gran parte es ADN del ratón. Se prueba mapeando contra GRCm39.
 - Lección: el porcentaje clasificado es un control de calidad en sí mismo; si varía mucho entre muestras, hay que explicarlo antes de comparar abundancias.
+
+
+## 6b. Comprobar si el sin clasificar era ratón
+- Por qué: Kraken2 dejaba 8 a 92 % sin clasificar según la muestra y las dos con más (A1LF y C1LF) eran las del GC raro en FastQC. Standard-8 no incluye ratón.
+- Prueba: mapear 200,000 pares de A1LF y A1HF contra el genoma de referencia GRCm39 (RefSeq GCF_000001635.27) con minimap2 (`-x sr`, preset para lecturas cortas).
+
+```bash
+conda install -c conda-forge -c bioconda minimap2 samtools
+mkdir -p db/mouse
+U=https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/635/GCF_000001635.27_GRCm39/GCF_000001635.27_GRCm39_genomic.fna.gz
+curl -L -C - -o db/mouse/GRCm39.fna.gz "$U"
+minimap2 -x sr -d db/mouse/GRCm39.mmi db/mouse/GRCm39.fna.gz
+```
+
+- Resultado: A1LF 92.2 % de lecturas mapean al ratón; A1HF 9.9 %.
+- Lección: un sin clasificar alto puede ser el huésped. Medirlo antes de interpretar.
+- Hallazgo secundario: A1HF tenía 38.8 % sin clasificar pero solo ~10 % ratón, así que ~29 % no es ratón ni está en Standard-8 (posibles bacterias no presentes en RefSeq; el paper usó una base personalizada).
+
+## 6c. Eliminación del huésped
+- Script: `scripts/02b_host_removal.sh`
+- Cómo: `minimap2 -ax sr` alinea al genoma; `samtools fastq -f 12 -F 256` conserva solo los pares donde ni R1 ni R2 mapean (criterio conservador). Tarda ~12 min en las 6 muestras.
+- Resultado (pares conservados): A1HF 89 %, B1HF 64 %, C1HF 83 %, A1LF 7 %, B1LF 93 %, C1LF 4 %.
+- Consecuencia: A1LF y C1LF quedan con 130,868 y 76,798 pares. Habrá que igualar profundidad para comparar diversidad y declarar la limitación.
+
+## 6d. Kraken2 tras quitar el huésped
+- % clasificado: A1HF 66, B1HF 38, C1HF 58, A1LF 20, B1LF 43, C1LF 25.
+- Hallazgo: en A1LF, los pares asignados a Bacteria cayeron de 125,824 a 26,453 y Eukaryota de 28,582 a 206. Con ratón, la especie principal era *Curtobacterium flaccumfaciens* (69,006 pares, bacteria de plantas); sin ratón desaparece. Eran lecturas de ratón asignadas a una bacteria por Kraken2 (falsos positivos). *Homo sapiens* (28,582 → 206) también era ratón.
+- Los taxones plausibles de intestino se mantienen con una pérdida de ~10 a 15 % (precio del criterio conservador).
+- Lección: cuando falta el genoma del huésped en la base, un alto porcentaje de "Bacteria" no garantiza que sean bacterias reales. Quitar el huésped antes de clasificar.
+- Limitación: el sin clasificar sigue siendo alto (34 a 80 %); hipótesis sin comprobar: bacterias de ratón ausentes de RefSeq.
+
+## Pendiente
+- Bracken, análisis en R (rarefacción por la profundidad desigual), `environment.yml` y README.
+
+
