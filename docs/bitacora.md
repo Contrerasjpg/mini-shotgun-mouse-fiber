@@ -147,4 +147,15 @@ minimap2 -x sr -d db/mouse/GRCm39.mmi db/mouse/GRCm39.fna.gz
 ## Pendiente
 - Bracken, análisis en R (rarefacción por la profundidad desigual), `environment.yml` y README.
 
-
+## 7. Bracken
+- Scripts: `scripts/04_bracken.sh`
+- Por qué: Kraken2 deja lecturas en rangos altos; Bracken las redistribuye a nivel de especie usando la distribución de k-mers de la base (`database150mers.kmer_distrib`).
+- Parámetros: `-l S` (nivel especie), `-t 10` (mínimo 10 lecturas por especie), `-k` archivo de 150 pb.
+- Problema 1: `conda install bracken` en Mac M3 (osx-arm64) instaló Bracken 1.0.0 y Kraken 1; `conda search` mostró que solo existe esa versión para la plataforma.
+- Solución 1: instalar desde GitHub (~/tools/Bracken, versión/commit: commit 8732ef5 (16 mar 2026)).
+- Problema 2: el envoltorio `bracken` imprimía "Bracken complete." pero no creaba archivos. Sospecha (no verificada): rutas relativas.
+- Solución 2: llamar directamente a `src/est_abundance.py`.
+- Comprobación: en A1HF, 879,628 + 181,789 + 1,897 + 1,242 = 1,064,556 = lecturas clasificadas por Kraken2.
+- Resultado preliminar: A1HF 88.6 % *B. thetaiotaomicron* (*Bacteroides* ~91 %); A1LF 62 %, con *Akkermansia* 13 % (frente a 4 % en HF). Coherente con el paper (n = 1 por grupo).
+- Cautela: el 88 % de una especie podría reflejar bacterias de ratón sin referencia en RefSeq asignadas a *B. theta*. Interpretar mejor a nivel de género.
+- Lecciones: "complete" no prueba éxito, comprobar que existan los archivos; `set -e` en los scripts; tras instalar con conda, revisar `conda list`.
