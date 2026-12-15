@@ -159,3 +159,14 @@ minimap2 -x sr -d db/mouse/GRCm39.mmi db/mouse/GRCm39.fna.gz
 - Resultado preliminar: A1HF 88.6 % *B. thetaiotaomicron* (*Bacteroides* ~91 %); A1LF 62 %, con *Akkermansia* 13 % (frente a 4 % en HF). Coherente con el paper (n = 1 por grupo).
 - Cautela: el 88 % de una especie podría reflejar bacterias de ratón sin referencia en RefSeq asignadas a *B. theta*. Interpretar mejor a nivel de género.
 - Lecciones: "complete" no prueba éxito, comprobar que existan los archivos; `set -e` en los scripts; tras instalar con conda, revisar `conda list`.
+
+## 8. Análisis en R (composición, alfa y beta)
+- Script: `notebooks/05_analisis.R` (readr, dplyr, tidyr, ggplot2, vegan). Versiones en `docs/sessionInfo.txt`.
+- Por qué rarefacción: las muestras tienen entre 18,070 y 1,061,345 lecturas asignadas a especie; para comparar diversidad hay que igualar la profundidad (18,070, la de C1LF).
+- Resultados (descriptivos, n = 3 por grupo):
+  - HF: *B. thetaiotaomicron* ~85-90 %, Shannon ~0.55-0.93.
+  - LF: más variable (*B. theta* ~36-62 %, *Akkermansia* 13-48 %), Shannon ~1.5-1.75.
+  - PCoA (Bray-Curtis): PCo1 = 80 %, separa HF (agrupadas) de LF (dispersas).
+- Concuerda con el paper (enriquecimiento de *Bacteroides* en HF).
+- Limitaciones: n = 3, un ratón por camada y dieta, datos composicionales, muy poca profundidad en A1LF y C1LF, posible sesgo de asignación a *B. theta* por falta de referencias de microbiota de ratón en RefSeq.
+- Lección: antes de interpretar diversidad, igualar profundidad; y presentar resultados exploratorios como tales.
