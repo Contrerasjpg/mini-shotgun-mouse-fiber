@@ -170,3 +170,11 @@ minimap2 -x sr -d db/mouse/GRCm39.mmi db/mouse/GRCm39.fna.gz
 - Concuerda con el paper (enriquecimiento de *Bacteroides* en HF).
 - Limitaciones: n = 3, un ratón por camada y dieta, datos composicionales, muy poca profundidad en A1LF y C1LF, posible sesgo de asignación a *B. theta* por falta de referencias de microbiota de ratón en RefSeq.
 - Lección: antes de interpretar diversidad, igualar profundidad; y presentar resultados exploratorios como tales.
+
+## 9. Comprobación a nivel de género
+- Script: `scripts/04b_bracken_genus.sh` (Bracken con `-l G`) y `notebooks/05_analisis.R` con `nivel <- "genero"`.
+- Por qué: ver si el patrón de especie dependía de la resolución a especie (posible sesgo hacia *B. thetaiotaomicron* por falta de referencias de ratón).
+- Resultado: el patrón se mantiene. PCoA: PCo1 = 80.9 %. *Bacteroides* ~84-92 % en HF y ~38-63 % en LF. Shannon (rarefacción a 18,452): HF 0.41-0.79, LF 1.43-1.63.
+- Matiz: la riqueza (géneros observados) no separa los grupos (HF 61-105, LF 30-131); la diferencia está en la uniformidad.
+- Límite de la comprobación: no detecta Bacteroidales de ratón asignados a *Bacteroides*.
+- Lección: separar riqueza y uniformidad al hablar de "diversidad"; y recordar que cada comprobación descarta solo una explicación.

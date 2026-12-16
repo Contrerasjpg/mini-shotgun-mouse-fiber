@@ -1,0 +1,13 @@
+name: mini-shotgun
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - multiqc
+  - fastqc
+  - fastp
+  - seqkit
+  - kraken2
+  - samtools
+  - minimap2
+

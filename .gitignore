@@ -4,3 +4,10 @@ db/
 *.fastq.gz
 *.fq.gz
 .DS_Store
+results/*
+!results/figures/
+!results/bracken/
+!results/bracken_genus/
+logs/
+.Rhistory
+.Rproj.user/

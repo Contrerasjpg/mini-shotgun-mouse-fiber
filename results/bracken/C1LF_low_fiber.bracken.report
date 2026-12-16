@@ -1,0 +1,127 @@
+100.00	18085	0	R	1	root
+100.00	18085	0	R1	131567	  cellular organisms
+98.95	17896	0	D	2	    Bacteria
+89.95	16267	0	K	3379134	      Pseudomonadati
+48.22	8721	0	K1	1783257	        PVC group
+48.22	8721	0	P	74201	          Verrucomicrobiota
+48.22	8721	0	C	203494	            Verrucomicrobiia
+48.22	8721	0	O	48461	              Verrucomicrobiales
+48.22	8721	0	F	1647988	                Akkermansiaceae
+48.22	8721	0	G	239934	                  Akkermansia
+48.22	8721	8721	S	239935	                    Akkermansia muciniphila
+41.73	7546	0	K1	1783270	        FCB group
+41.73	7546	0	K2	68336	          Bacteroidota/Chlorobiota group
+41.73	7546	0	P	976	            Bacteroidota
+41.73	7546	0	C	200643	              Bacteroidia
+41.73	7546	0	O	171549	                Bacteroidales
+37.76	6829	0	F	815	                  Bacteroidaceae
+37.76	6829	0	G	816	                    Bacteroides
+35.97	6504	6504	S	818	                      Bacteroides thetaiotaomicron
+0.47	84	84	S	1796613	                      Bacteroides caecimuris
+0.28	50	50	S	674529	                      Bacteroides faecis
+0.21	38	38	S	291645	                      Bacteroides nordii
+0.26	47	47	S	28116	                      Bacteroides ovatus
+0.58	104	104	S	2763025	                      Bacteroides parvus
+3.97	717	0	F	2005473	                  Muribaculaceae
+1.74	314	0	G	2518497	                    Paramuribaculum
+1.74	314	314	S	2094151	                      Paramuribaculum intestinale
+1.22	220	0	G	1918540	                    Muribaculum
+0.81	146	146	S	1796646	                      Muribaculum intestinale
+0.41	73	73	S	2530390	                      Muribaculum gordoncarteri
+1.01	182	0	G	2518495	                    Duncaniella
+1.01	182	182	S	2518971	                      Duncaniella dubosii
+9.00	1628	0	K	1783272	      Bacillati
+7.89	1426	0	P	1239	        Bacillota
+5.10	922	0	C	186801	          Clostridia
+2.61	471	0	O	186802	            Eubacteriales
+1.66	300	0	F	31979	              Clostridiaceae
+1.66	300	0	G	1485	                Clostridium
+0.60	107	0	G1	2614128	                  unclassified Clostridium
+0.08	14	14	S	97138	                    Clostridium sp. MD294
+0.42	75	75	S	3373596	                    Clostridium sp. 10cd*
+0.10	17	17	S	3438650	                    Clostridium sp. ETTB3
+1.07	192	192	S	1522	                  [Clostridium] innocuum
+0.57	103	0	F	3082771	              Acutalibacteraceae
+0.57	103	0	G	1918385	                Acutalibacter
+0.57	103	103	S	1796620	                  Acutalibacter muris
+0.37	67	0	F	216572	              Oscillospiraceae
+0.37	67	0	G	946234	                Flavonifractor
+0.37	67	67	S	292800	                  Flavonifractor plautii
+1.35	244	0	O	3085636	            Lachnospirales
+1.35	244	0	F	186803	              Lachnospiraceae
+0.53	95	0	G	2719313	                Enterocloster
+0.53	95	95	S	208479	                  Enterocloster bolteae
+0.30	54	0	G	572511	                Blautia
+0.13	22	22	S	1796616	                  Blautia pseudococcoides
+0.18	31	31	S	33035	                  Blautia producta
+0.21	37	0	G	2941495	                Otoolea
+0.21	37	37	S	1512	                  [Clostridium] symbiosum
+0.19	33	0	G	2811390	                Sporofaciens
+0.19	33	33	S	2681861	                  Sporofaciens musculi
+0.13	23	0	G	1506553	                Lachnoclostridium
+0.13	23	23	S	29347	                  [Clostridium] scindens
+1.14	206	0	O	3082720	            Peptostreptococcales
+0.81	146	0	F	543314	              Anaerovoracaceae
+0.63	114	0	G	1926556	                Emergencia
+0.63	114	0	G1	2642996	                  unclassified Emergencia
+0.63	114	114	S	3114296	                    Emergencia sp. JLR.KK010
+0.18	32	0	G	1926667	                Ihubacter
+0.18	32	0	G1	2633299	                  unclassified Ihubacter
+0.18	32	32	S	3242369	                    Ihubacter sp. rT4E-8
+0.33	60	0	F	186804	              Peptostreptococcaceae
+0.33	60	0	G	1501226	                Romboutsia
+0.33	60	60	S	1115758	                  Romboutsia ilealis
+1.78	321	0	C	91061	          Bacilli
+1.78	321	0	O	186826	            Lactobacillales
+1.70	307	0	F	1300	              Streptococcaceae
+1.70	307	0	G	1357	                Lactococcus
+1.70	307	307	S	1359	                  Lactococcus cremoris
+0.08	14	0	F	33958	              Lactobacillaceae
+0.08	14	0	G	1578	                Lactobacillus
+0.08	14	14	S	33959	                  Lactobacillus johnsonii
+1.00	181	0	C	526524	          Erysipelotrichia
+1.00	181	0	O	526525	            Erysipelotrichales
+1.00	181	0	F	2810281	              Turicibacteraceae
+1.00	181	0	G	191303	                Turicibacter
+1.00	181	0	G1	2638206	                  unclassified Turicibacter
+1.00	181	181	S	3114695	                    Turicibacter sp. KK003
+1.12	201	0	P	201174	        Actinomycetota
+1.12	201	0	C	1760	          Actinomycetes
+1.03	187	0	O	85004	            Bifidobacteriales
+1.03	187	0	F	31953	              Bifidobacteriaceae
+1.03	187	0	G	1678	                Bifidobacterium
+1.03	187	187	S	1694	                  Bifidobacterium pseudolongum
+0.08	14	0	O	85006	            Micrococcales
+0.08	14	0	F	85023	              Microbacteriaceae
+0.08	14	0	G	2034	                Curtobacterium
+0.08	14	14	S	2035	                  Curtobacterium flaccumfaciens
+1.05	189	0	D	2759	    Eukaryota
+1.05	189	0	D1	33154	      Opisthokonta
+1.05	189	0	K	33208	        Metazoa
+1.05	189	0	K1	6072	          Eumetazoa
+1.05	189	0	K2	33213	            Bilateria
+1.05	189	0	K3	33511	              Deuterostomia
+1.05	189	0	P	7711	                Chordata
+1.05	189	0	P1	89593	                  Craniata
+1.05	189	0	P2	7742	                    Vertebrata
+1.05	189	0	P3	7776	                      Gnathostomata
+1.05	189	0	P4	117570	                        Teleostomi
+1.05	189	0	P5	117571	                          Euteleostomi
+1.05	189	0	P6	8287	                            Sarcopterygii
+1.05	189	0	P7	1338369	                              Dipnotetrapodomorpha
+1.05	189	0	P8	32523	                                Tetrapoda
+1.05	189	0	P9	32524	                                  Amniota
+1.05	189	0	C	40674	                                    Mammalia
+1.05	189	0	C1	32525	                                      Theria
+1.05	189	0	C2	9347	                                        Eutheria
+1.05	189	0	C3	1437010	                                          Boreoeutheria
+1.05	189	0	C4	314146	                                            Euarchontoglires
+1.05	189	0	O	9443	                                              Primates
+1.05	189	0	O1	376913	                                                Haplorrhini
+1.05	189	0	O2	314293	                                                  Simiiformes
+1.05	189	0	O3	9526	                                                    Catarrhini
+1.05	189	0	O4	314295	                                                      Hominoidea
+1.05	189	0	F	9604	                                                        Hominidae
+1.05	189	0	F1	207598	                                                          Homininae
+1.05	189	0	G	9605	                                                            Homo
+1.05	189	189	S	9606	                                                              Homo sapiens

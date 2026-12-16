@@ -1,0 +1,55 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Bacteroides thetaiotaomicron	818	S	13002	2758	15760	0.62052
+Bacteroides faecis	674529	S	79	22	101	0.00398
+Bacteroides caecimuris	1796613	S	24	12	36	0.00142
+Bacteroides parvus	2763025	S	23	226	249	0.00980
+Bacteroides ovatus	28116	S	21	64	85	0.00335
+Bacteroides nordii	291645	S	16	5	21	0.00083
+Bacteroides fragilis	817	S	12	3	15	0.00059
+Duncaniella dubosii	2518971	S	73	48	121	0.00476
+Paramuribaculum intestinale	2094151	S	100	43	143	0.00563
+Muribaculum intestinale	1796646	S	41	13	54	0.00213
+Muribaculum gordoncarteri	2530390	S	25	21	46	0.00181
+Akkermansia muciniphila	239935	S	3274	114	3388	0.13340
+Enterocloster bolteae	208479	S	189	78	267	0.01051
+Blautia celeris	2763026	S	49	136	185	0.00728
+Blautia producta	33035	S	48	16	64	0.00252
+Blautia pseudococcoides	1796616	S	28	3	31	0.00122
+Blautia wexlerae	418240	S	11	36	47	0.00185
+[Clostridium] scindens	29347	S	57	21	78	0.00307
+Mediterraneibacter gnavus	33038	S	23	29	52	0.00205
+[Clostridium] symbiosum	1512	S	43	15	58	0.00228
+Kineothrix sedimenti	3123317	S	20	6	26	0.00102
+Kineothrix sp. MB12-C1	3070215	S	10	3	13	0.00051
+Faecalimonas nexilis	29361	S	25	132	157	0.00618
+Sporofaciens musculi	2681861	S	31	1	32	0.00126
+Extibacter muris	1796622	S	24	7	31	0.00122
+Anaerostipes sp. PC18	3036926	S	15	3	18	0.00071
+Hungatella hathewayi	154046	S	17	4	21	0.00083
+Fusicatenibacter saccharivorans	1150298	S	17	17	34	0.00134
+Marvinbryantia formatexigens	168384	S	16	2	18	0.00071
+Clostridium sp. ETTB3	3438650	S	56	26	82	0.00323
+Clostridium sp. 10cd*	3373596	S	27	118	145	0.00571
+Clostridium sp. MD294	97138	S	24	2	26	0.00102
+[Clostridium] innocuum	1522	S	122	161	283	0.01114
+Pilosibacter sp. YYHA0881	3380348	S	16	24	40	0.00157
+Flavonifractor plautii	292800	S	30	47	77	0.00303
+Dysosmobacter sp. Phy	3465159	S	12	15	27	0.00106
+Lawsonibacter asaccharolyticus	2108523	S	11	18	29	0.00114
+Acutalibacter muris	1796620	S	194	31	225	0.00886
+Flintibacter sp. KGMB00164	2610895	S	14	7	21	0.00083
+Agathobaculum desmolans	39484	S	10	5	15	0.00059
+Emergencia sp. JLR.KK010	3114296	S	196	23	219	0.00862
+Ihubacter sp. rT4E-8	3242369	S	91	11	102	0.00402
+Romboutsia ilealis	1115758	S	133	27	160	0.00630
+Lactococcus cremoris	1359	S	428	150	578	0.02276
+Lactococcus lactis	1358	S	35	113	148	0.00583
+Lactococcus petauri	1940789	S	11	81	92	0.00362
+Lactobacillus johnsonii	33959	S	84	16	100	0.00394
+Turicibacter sp. KK003	3114695	S	50	283	333	0.01311
+Turicibacter sp. St.80E1	3379121	S	17	147	164	0.00646
+Turicibacter faecis	2963365	S	12	84	96	0.00378
+Bifidobacterium pseudolongum	1694	S	907	67	974	0.03835
+Bifidobacterium pseudocatenulatum	28026	S	35	16	51	0.00201
+Curtobacterium flaccumfaciens	2035	S	14	8	22	0.00087
+Homo sapiens	9606	S	206	5	211	0.00831

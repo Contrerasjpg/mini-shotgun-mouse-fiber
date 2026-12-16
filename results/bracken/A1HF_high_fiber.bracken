@@ -1,0 +1,154 @@
+name	taxonomy_id	taxonomy_lvl	kraken_assigned_reads	added_reads	new_est_reads	fraction_total_reads
+Bacteroides thetaiotaomicron	818	S	786918	153247	940165	0.88576
+Bacteroides faecis	674529	S	4935	1256	6191	0.00583
+Bacteroides ovatus	28116	S	1626	5197	6823	0.00643
+Bacteroides parvus	2763025	S	1248	12034	13282	0.01251
+Bacteroides fragilis	817	S	418	99	517	0.00049
+Bacteroides caecimuris	1796613	S	254	122	376	0.00035
+Bacteroides xylanisolvens	371601	S	204	670	874	0.00082
+Bacteroides nordii	291645	S	201	62	263	0.00025
+Bacteroides hominis	2763023	S	141	338	479	0.00045
+Bacteroides caccae	47678	S	110	13	123	0.00012
+Bacteroides uniformis	820	S	106	100	206	0.00019
+Bacteroides eggerthii	28111	S	98	17	115	0.00011
+Bacteroides acidifaciens	85831	S	96	32	128	0.00012
+Bacteroides stercoris	46506	S	93	13	106	0.00010
+Bacteroides cellulosilyticus	246787	S	31	17	48	0.00005
+Bacteroides faecium	2715212	S	31	4	35	0.00003
+Bacteroides luhongzhouii	2650158	S	28	12	40	0.00004
+Bacteroides difficilis	2763021	S	27	38	65	0.00006
+Bacteroides zoogleoformans	28119	S	25	2	27	0.00003
+Bacteroides reticulotermitis	1133319	S	21	0	21	0.00002
+Bacteroides pyogenes	310300	S	16	0	16	0.00002
+Bacteroides zhangwenhongii	2650157	S	14	17	31	0.00003
+Phocaeicola vulgatus	821	S	256	66	322	0.00030
+Phocaeicola coprocola	310298	S	184	22	206	0.00019
+Phocaeicola dorei	357276	S	153	24	177	0.00017
+Phocaeicola plebeius	310297	S	68	6	74	0.00007
+Phocaeicola coprophilus	387090	S	15	1	16	0.00002
+Duncaniella dubosii	2518971	S	406	292	698	0.00066
+Paramuribaculum intestinale	2094151	S	741	333	1074	0.00101
+Muribaculum intestinale	1796646	S	342	120	462	0.00044
+Muribaculum gordoncarteri	2530390	S	179	166	345	0.00033
+Sodaliphilus pleomorphus	2606626	S	65	1	66	0.00006
+Odoribacter splanchnicus	28118	S	763	729	1492	0.00141
+Parabacteroides distasonis	823	S	250	44	294	0.00028
+Parabacteroides absconsus	2951805	S	159	5	164	0.00015
+Tannerella serpentiformis	712710	S	45	0	45	0.00004
+Tannerella forsythia	28112	S	12	0	12	0.00001
+Prevotella bivia	28125	S	29	17	46	0.00004
+Prevotella dentalis	52227	S	22	8	30	0.00003
+Prevotella multiformis	282402	S	21	38	59	0.00006
+Prevotella mikamonis	3236793	S	19	3	22	0.00002
+Prevotella communis	2913614	S	10	3	13	0.00001
+Pseudoprevotella muciniphila	2133944	S	114	10	124	0.00012
+Paraprevotella xylaniphila	454155	S	43	4	47	0.00004
+Paraprevotella clara	454154	S	16	2	18	0.00002
+Segatella copri	165179	S	37	6	43	0.00004
+Alistipes shahii	328814	S	175	103	278	0.00026
+Alistipes putredinis	28117	S	31	2	33	0.00003
+Alistipes dispar	2585119	S	17	1	18	0.00002
+Alistipes indistinctus	626932	S	12	0	12	0.00001
+Alistipes senegalensis	1288121	S	11	0	11	0.00001
+Alistipes onderdonkii	328813	S	10	0	10	0.00001
+Barnesiella sp. An22	1965590	S	44	21	65	0.00006
+Porphyromonas sp. oral taxon 275	712435	S	18	0	18	0.00002
+Proteiniphilum propionicum	2829812	S	15	1	16	0.00002
+Prolixibacter sp. DSM 2831	3696771	S	20	0	20	0.00002
+Geofilum rubicundum	472113	S	18	0	18	0.00002
+Hymenobacter sp. 5516J-16	2932253	S	11	22	33	0.00003
+Mucilaginibacter sp.	1882438	S	19	0	19	0.00002
+Candidatus Latescibacter sp. IFSED24	3692197	S	25	1	26	0.00002
+Akkermansia muciniphila	239935	S	45784	1284	47068	0.04434
+Engelhardtia mirabilis	2528011	S	20	0	20	0.00002
+Fontivita pretiosa	2989684	S	16	0	16	0.00002
+Afipia dichlorophenoxyacetatis	3116917	S	14	42	56	0.00005
+Jannaschia ovalis	3038773	S	23	37	60	0.00006
+Leisingera aquaemixtae	1396826	S	16	24	40	0.00004
+Pikeienuella piscinae	2748098	S	15	20	35	0.00003
+Rhodovastum atsumiense	504468	S	21	36	57	0.00005
+Magnetospira sp. QH-2	1288970	S	13	8	21	0.00002
+Brevundimonas subvibrioides	74313	S	13	23	36	0.00003
+Vibrio parahaemolyticus	670	S	15	51	66	0.00006
+Thiocapsa sp.	2024551	S	21	20	41	0.00004
+Actinobacillus porcitonsillarum	189834	S	16	21	37	0.00003
+Cellvibrio sp. PSBB006	1987723	S	10	6	16	0.00002
+Turicimonas muris	1796652	S	42	47	89	0.00008
+Dechloromonas aquae	2664436	S	23	56	79	0.00007
+Desulfovibrio simplex	54565	S	10	4	14	0.00001
+Chondromyces lanuginosus	83446	S	14	0	14	0.00001
+Bifidobacterium pseudolongum	1694	S	20325	967	21292	0.02006
+Bifidobacterium pseudocatenulatum	28026	S	276	100	376	0.00035
+Streptomyces sp. 891-h	2720714	S	23	44	67	0.00006
+Corynebacterium epidermidicanis	1050174	S	27	3	30	0.00003
+Corynebacterium sp. TUM25015	3696689	S	16	16	32	0.00003
+Corynebacterium glyciniphilum	1404244	S	12	1	13	0.00001
+Amycolatopsis methanolica	1814	S	15	17	32	0.00003
+Schaalia odontolytica	1660	S	18	0	18	0.00002
+Nonomuraea phyllanthi	2219224	S	14	0	14	0.00001
+Frankia sp. BMG5.60	3734995	S	13	0	13	0.00001
+Atopobium sp. oral taxon 416	712157	S	10	12	22	0.00002
+Lactobacillus johnsonii	33959	S	7801	1072	8873	0.00836
+Lactococcus cremoris	1359	S	892	197	1089	0.00103
+Lactococcus lactis	1358	S	84	229	313	0.00029
+Lactococcus petauri	1940789	S	25	142	167	0.00016
+Lactococcus sp.	44273	S	18	209	227	0.00021
+Enterococcus faecalis	1351	S	37	48	85	0.00008
+Enterococcus faecium	1352	S	10	20	30	0.00003
+Blautia producta	33035	S	237	93	330	0.00031
+Blautia celeris	2763026	S	103	270	373	0.00035
+Blautia pseudococcoides	1796616	S	53	5	58	0.00005
+Blautia massiliensis (ex Durand et al. 2017)	1737424	S	21	340	361	0.00034
+Blautia hansenii	1322	S	16	22	38	0.00004
+Blautia hydrogenotrophica	53443	S	10	4	14	0.00001
+Enterocloster bolteae	208479	S	338	122	460	0.00043
+Enterocloster clostridioformis	1531	S	22	13	35	0.00003
+Enterocloster asparagiformis	333367	S	20	3	23	0.00002
+Enterocloster lavalensis	460384	S	13	7	20	0.00002
+Sporofaciens musculi	2681861	S	200	14	214	0.00020
+[Clostridium] scindens	29347	S	78	33	111	0.00010
+[Clostridium] hylemonae	89153	S	11	3	14	0.00001
+Mediterraneibacter gnavus	33038	S	34	54	88	0.00008
+Mediterraneibacter flintii	3136600	S	16	3	19	0.00002
+Mediterraneibacter torques	33039	S	11	14	25	0.00002
+Sellimonas caecigallum	2592333	S	16	3	19	0.00002
+Sellimonas intestinalis	1653434	S	12	2	14	0.00001
+Sellimonas catena	2994035	S	11	9	20	0.00002
+Marvinbryantia formatexigens	168384	S	39	4	43	0.00004
+[Clostridium] symbiosum	1512	S	30	14	44	0.00004
+Roseburia hominis	301301	S	14	12	26	0.00002
+Simiaoa sunii	2763672	S	24	18	42	0.00004
+Extibacter muris	1796622	S	21	7	28	0.00003
+Faecalimonas nexilis	29361	S	16	92	108	0.00010
+Hungatella hathewayi	154046	S	14	4	18	0.00002
+Fusicatenibacter saccharivorans	1150298	S	17	16	33	0.00003
+Wansuia hejianensis	2763667	S	12	1	13	0.00001
+Hominifimenecus sp. rT4P-3	3242979	S	10	0	10	0.00001
+Claveliimonas bilis	3028070	S	10	2	12	0.00001
+Petrocella atlantisensis	2173034	S	13	0	13	0.00001
+Acutalibacter muris	1796620	S	706	58	764	0.00072
+Clostridium sp. MD294	97138	S	122	5	127	0.00012
+Clostridium sp. 10cd*	3373596	S	54	172	226	0.00021
+Clostridium sp. SY8519	1042156	S	14	1	15	0.00001
+Clostridium sp. AWRP	2212991	S	10	0	10	0.00001
+[Clostridium] innocuum	1522	S	50	42	92	0.00009
+Pilosibacter sp. YYHA0881	3380348	S	11	10	21	0.00002
+Dysosmobacter sp. Phy	3465159	S	27	18	45	0.00004
+Dysosmobacter segnis	2763042	S	11	22	33	0.00003
+Flavonifractor plautii	292800	S	33	23	56	0.00005
+Ruminococcus sp. 8Y-12	3695549	S	11	0	11	0.00001
+Faecalibacterium prausnitzii	853	S	12	12	24	0.00002
+Anaerotruncus colihominis	169435	S	14	14	28	0.00003
+Lawsonibacter asaccharolyticus	2108523	S	14	10	24	0.00002
+Pusillibacter faecalis	2714358	S	13	7	20	0.00002
+Pseudoflavonifractor gallinarum	2779352	S	12	5	17	0.00002
+Oscillibacter hominis	2763056	S	11	11	22	0.00002
+Flintibacter sp. KGMB00164	2610895	S	15	4	19	0.00002
+Intestinimonas butyriciproducens	1297617	S	11	3	14	0.00001
+Agathobaculum desmolans	39484	S	10	4	14	0.00001
+Emergencia sp. JLR.KK010	3114296	S	76	4	80	0.00008
+Ihubacter sp. rT4E-8	3242369	S	73	4	77	0.00007
+Clostridioides difficile	1496	S	31	4	35	0.00003
+Deinococcus soli (ex Cha et al. 2016)	1309411	S	14	3	17	0.00002
+Homo sapiens	9606	S	101	0	101	0.00010
+Salinilacihabitans rarus	2961596	S	12	0	12	0.00001
